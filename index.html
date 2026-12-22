@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji Ramalan Teknologi dan Pekerjaan</title>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<div class="pita">Hitungan sendiri, belum ditelaah ahli lain. Periksa sumbernya sebelum mengutip.</div>
+<nav aria-label="Bagian halaman"><a href="#ringkas">Ringkasan</a><a href="#replikasi">Replikasi per paper</a><a href="#literatur">Literatur</a><a href="#jabatan">Cek fakta jabatan</a><a href="#pendidikan">Pendidikan</a><a href="#metode">Metode</a><button id="tema" type="button">Terang/gelap</button></nav>
+<main>
+<header id="ringkas">
+<h1>Apakah pekerjaan yang disebut rawan karena teknologi benar-benar menyusut?</h1>
+<p class="antar">Halaman ini mengumpulkan 48 karya tentang teknologi dan pekerjaan sejak 1821 dan mencocokkan klaimnya dengan data sesudahnya. 23 di antaranya diulang satu per satu dengan data Indonesia: uraian tugas KBJI 2014 dan Sakernas.</p>
+<div class="kisi4">
+<div class="kartu angka"><b>2 dari 10</b><span>Uji perubahan pekerjaan yang polanya searah di Indonesia. 1 berlawanan, 7 belum terlihat</span></div>
+<div class="kartu angka"><b>−58%</b><span>Perubahan pangsa juru ketik di AS dalam sekitar sepuluh tahun sejak Frey dan Osborne</span></div>
+<div class="kartu angka"><b>−14%</b><span>Perubahan pangsa akuntan dan auditor di AS pada masa yang sama. Jumlah orangnya hampir tetap (−1%)</span></div>
+<div class="kartu angka"><b>10,1%</b><span>Pengangguran lulusan S1 akuntansi umur 22–29 pada 2024. Jurusan S1 lain 13,3%</span></div>
+</div>
+<div class="kartu">
+<h3>Yang terlihat sejauh ini</h3>
+<p class="ket">Searah: polanya sama dengan klaim paper dan cukup jelas secara statistik. Terpapar: tugasnya bisa dikerjakan atau dibantu AI, bukan berarti pekerjaannya hilang.</p>
+<ul class="rapat">
+<li><b>Siapa yang terpapar mirip dengan literatur, tetapi menyusutnya pekerjaan belum tentu.</b> 6 dari 7 paper tentang sebaran paparan searah di Indonesia. Dari 10 uji tentang perubahan pekerjaan, hanya 2 yang searah dan 1 berlawanan. Semua hasil itu berubah kalau cara hitungnya diganti.</li>
+<li><b>Pergeseran dari tugas rutin ke tugas analitis seperti di AS belum bisa dipastikan untuk Indonesia.</b> Jabatan rinci baru tersedia untuk 2022 dan 2024. Di luar pertanian, indeksnya dalam dua tahun itu berubah +0,2 sentil (selang 95% −0,7 sampai 1,2).</li>
+<li><b>Karyawan muda di jabatan terpapar AI berkurang sekitar 10% dibanding jabatan lain pada 2022 sampai 2024</b> (selang −17 sampai −3). Tetapi karyawan umur 50 ke atas turun sekitar 14%, jadi penurunannya tidak khas pekerja muda. Hasilnya juga hilang bila memakai skor ILO, semua pekerja, atau karyawan di luar pemerintahan, pendidikan, dan kesehatan. AI belum bisa disebut penyebabnya.</li>
+<li><b>Di AS, kedelapan jabatan berpeluang tinggi yang diperiksa kehilangan pangsa, tetapi besarnya sangat beragam.</b> Pangsa telemarketer berubah −66% dan sopir truk −8%. Jumlah sopir truk malah naik 6%. Pemrogram komputer yang peluangnya hanya sedang justru turun 30%.</li>
+<li><b>Klaim bahwa kuliah akuntansi tidak penting belum didukung data.</b> Lulusan mudanya tidak terbukti lebih banyak menganggur, dan upahnya masih di atas jurusan lain. Yang perlu diawasi: 49% lulusannya bekerja di jabatan pada dua tingkat paparan AI tertinggi.</li>
+</ul>
+</div>
+</header>
+
+<section id="replikasi">
+<h2>23 paper, diulang dengan data Indonesia</h2>
+<p class="antar">Klik satu paper untuk membuka lembarnya: klaim, cara mengulang, tabel dan grafik versi Indonesia, dan bagian yang tidak bisa diulang. "Belum terlihat" berarti datanya belum cukup untuk memutuskan, bukan bukti bahwa dampaknya nol. Selang 95% adalah rentang nilai yang masih cocok dengan data.</p>
+<div id="daftar-paper" class="kartu"></div>
+<div id="paper">
+<div class="setir baris"><label>Paper <select id="pilih-paper"></select></label><button id="paper-sebelum" type="button">Sebelumnya</button><button id="paper-sesudah" type="button">Berikutnya</button></div>
+<div id="lembar"></div>
+</div>
+</section>
+
+<section id="literatur">
+<h2>Dari Ricardo sampai AI generatif</h2>
+<p class="antar">Klik satu karya untuk melihat klaimnya, jabatan yang disebut, kenyataan sesudahnya, dan alasan kalau belum bisa diulang. Banyak karya hanya mengukur paparan atau menjelaskan masa lalu, jadi tidak diberi vonis.</p>
+<div class="baris"><label>Jenis <select id="pilih-jenis"><option value="">Semua</option></select></label><label>Direplikasi <select id="pilih-rep"><option value="">Semua</option><option value="ya">Sudah</option><option value="tidak">Belum</option></select></label><span id="jml-lit" class="ket" style="margin:0"></span></div>
+<div id="daftar-lit" class="kartu"></div>
+</section>
+
+<section id="jabatan">
+<h2>Jabatan berskor tinggi dan rendah, sepuluh tahun kemudian</h2>
+<p class="antar">Frey dan Osborne menghitung peluang komputerisasi untuk 702 jabatan. Sepuluh jabatan di bawah dipilih karena sering disebut dalam perdebatan ini, bukan contoh acak. Sebagian sudah menyusut sebelum paper itu terbit: pangsa juru ketik sudah turun 68% antara 2001–2003 dan 2012–2014.</p>
+<div class="kisi2"><div id="g-us"></div><div id="g-id"></div></div>
+<div class="kisi2 bawah"><div><div class="baris"><label>Jabatan <select id="pilih-jab"></select></label></div><div id="g-seri"></div></div><div><div class="baris" style="min-height:35px"></div><div id="g-kantor"></div></div></div>
+<div class="kisi2 bawah"><div id="g-tu"></div></div>
+</section>
+
+<section id="pendidikan">
+<h2>"Kuliah akuntansi tidak penting karena akan diganti teknologi"</h2>
+<p class="jawab"><b>Belum didukung data.</b> Tugas pembukuan memang termasuk yang paling terpapar AI: juru akuntansi dan pembukuan ada di tingkat tertinggi indeks ILO. Tetapi 19% lulusan S1 akuntansi yang bekerja menjadi akuntan, asisten akuntan, atau juru pembukuan. Kalau seluruh jabatan keuangan dihitung, 34%. Jumlah juru pembukuan di Indonesia juga hampir tetap (681 ribu pada 2022, 682 ribu pada 2024).</p>
+<p class="antar">Yang perlu diperhatikan: 49% lulusannya bekerja di jabatan pada dua tingkat paparan tertinggi, jauh di atas jurusan S1 lain (19%). Jumlah akuntan dalam survei berubah dari 126 ribu ke 115 ribu, tetapi sampelnya kecil sehingga perubahannya belum pasti (selang −35 sampai 12%). Median upah lulusan akuntansi umur 22–29 juga turun dari Rp4,0 juta ke Rp3,5 juta, sedangkan jurusan lain Rp2,5 juta ke Rp2,6 juta.</p>
+<div class="kisi2"><div id="g-nganggur"></div><div id="g-upah"></div></div>
+<div class="kisi2 bawah"><div id="g-tutup"></div><div id="g-smk"></div></div>
+<div class="kartu bawah">
+<h3>Apakah kurikulumnya berubah?</h3>
+<p class="ket">Baru berupa contoh, belum survei semua kampus. Informasi berasal dari kampus sendiri atau media.</p>
+<ul class="rapat">
+<li>PPM School of Management membuka ulang Sarjana Akuntansi Bisnis pada Maret 2023 dengan mata kuliah Bisnis Digital, Data Analitik untuk Akuntansi, dan Auditing Artificial Intelligence (<a href="https://www.viva.co.id/edukasi/1582150-ppm-school-hadirkan-pembelajaran-akuntansi-bisnis-berbasis-digital">VIVA</a>).</li>
+<li>Di 122 PTN, 11 dari 264 prodi akuntansi aktif sudah memuat kata digital, data, atau sistem informasi di namanya, misalnya Akuntansi Bisnis Digital dan Sistem Informasi Akuntansi.</li>
+<li>Prodi sekretaris dan perkantoran 34% ditutup. Lebih dari separuhnya D3, jenjang yang memang sering ditutup. Dengan susunan jenjang yang sama, rata-rata semua prodi 25%.</li>
+<li>Prodi akuntansi 10,2% ditutup, di bawah angka 14,3% untuk susunan jenjang yang sama.</li>
+</ul>
+<p class="catat">Jumlah mahasiswa akuntansi secara nasional tidak ditampilkan sebagai tren. Angka yang beredar memakai cakupan jenjang yang berbeda-beda, jadi tidak bisa dibandingkan antartahun.</p>
+</div>
+</section>
+
+<section id="metode">
+<h2>Cara kerja dan batasannya</h2>
+<div class="kisi2">
+<div class="kartu"><h3>Pengodean tugas</h3><p>Semua 3.189 uraian tugas KBJI 2014 dikelompokkan ke lima jenis tugas oleh dua pengode yang bekerja terpisah. Kesepakatannya (kappa Cohen) 0,93, dihitung dari 2.707 uraian di luar tahap percontohan. Rubrik paparan model bahasa dari Eloundou dkk. diterapkan dengan cara yang sama, kappa 0,90. Batas yang dipakai 0,75.</p><p>Semua pengode adalah model AI dari keluarga yang sama. Kesepakatan setinggi itu bisa mencerminkan bias yang sama, jadi sampelnya masih perlu dikode manusia.</p></div>
+<div class="kartu"><h3>Arti vonis replikasi</h3><p><b>Searah</b>: tanda sesuai klaim dan selang 95% tidak memuat nol. <b>Berlawanan</b>: tandanya terbalik dan selangnya tidak memuat nol. <b>Belum terlihat</b>: selang memuat nol. <b>Belum bisa dinilai</b>: datanya tidak ada atau tenggatnya belum lewat.</p><p>Vonis dihitung program dari satu uji utama per paper. Kalau klaimnya terdiri dari beberapa bagian, uji utamanya bagian yang menjadi ciri khas klaim itu. Kalau uji ketahanan memberi vonis lain, tertulis "berubah kalau cara hitungnya diganti". Searah hanya berarti polanya cocok, bukan bukti bahwa teknologi penyebabnya.</p></div>
+<div class="kartu"><h3>Arti label di daftar literatur</h3><p><b>Didukung data lain</b>: temuannya muncul lagi di data terpisah. <b>Terjadi, lebih lambat</b>: arahnya benar, tenggatnya meleset. <b>Bercampur</b>: sebagian muncul, atau penelitian lain berselisih. <b>Belum terjadi</b>: tenggatnya belum lewat dan tandanya belum terlihat. <b>Tidak terjadi</b>: ramalannya meleset. <b>Belum bisa dinilai</b>: tenggatnya belum lewat dan datanya belum ada. <b>Tidak divonis</b>: teori, temuan masa lalu, atau ukuran paparan.</p></div>
+<div class="kartu"><h3>Urutan kerja yang perlu diketahui</h3><p>Aturan vonis ditulis sebelum regresi percontohan dihitung, tetapi setelah sebagian angka pangsa terlihat. Uji utama per paper ditetapkan sesudah hasil percontohan ada. Jadi uji-uji ini bukan prapendaftaran, dan tidak ada salinan aturan yang dibekukan pihak lain.</p><p>Hitungan ini diperiksa dua agen AI yang tidak ikut mengerjakannya. Sesudah pemeriksaan itu, beberapa uji utama diganti (Brynjolfsson dkk., Jamil, Purmini) dan dua paper dipindah ke "belum bisa dinilai" (Autor, Levy, Murnane dan Frank dkk.). Dua kesalahan data juga diperbaiki: skor buruh tani yang hilang dan penempatan anggota TNI pada data 2015.</p><p>Dari paper ukuran paparan (Eloundou dkk., Gmyrek dkk.), uji "jabatan berskor tinggi menyusut" menguji anggapan umum. Para penulisnya tidak pernah mengklaim itu.</p></div>
+<div class="kartu"><h3>Batasan data</h3><ul class="rapat"><li>Kode jabatan empat angka hanya ada pada 2022 dan 2024. Perubahan sejak 2015 memakai golongan jabatan yang lebih kasar.</li><li>Lima kode jabatan jumlah pekerjanya melonjak atau anjlok tidak wajar antara 2022 dan 2024. Kemungkinan pengodeannya berubah, jadi ada uji tanpa kode-kode itu.</li><li>Kuesioner 2025 menggabungkan pekerja bebas ke dalam karyawan: 56 juta pada 2024 menjadi 71 juta pada 2025. Perbandingan yang menyentuh 2025 memakai semua pekerja yang dibayar.</li><li>Uraian KBJI menyebut tugas, bukan lamanya. Semua tugas dalam satu jabatan dianggap sama berat.</li><li>Pemetaan jabatan AS ke KBJI disusun dua pengode AI (korelasi 0,98) dan belum dicocokkan dengan tabel resmi BLS.</li><li>Tahun 2022 masih masa pemulihan pandemi.</li><li>Antara 2015 dan 2018 kuesioner dan cara mengode jabatan berubah. Lompatan di antara dua tahun itu bisa sebagian berasal dari sana.</li><li>Banyak uji dijalankan sekaligus, jadi satu atau dua hasil bisa muncul karena kebetulan.</li></ul></div>
+<div class="kartu"><h3>Istilah</h3><ul class="rapat"><li><b>Sentil</b>: peringkat dari 0 sampai 100 menurut sebaran tahun awal.</li><li><b>Poin log</b>: cara mengukur perubahan, kira-kira sama dengan persen selama angkanya kecil.</li><li><b>Ukuran bentuk U</b>: positif bila pekerjaan berupah terendah dan tertinggi sama-sama tumbuh lebih cepat daripada yang di tengah.</li><li><b>Simpangan baku</b>: jarak yang lazim dari rata-rata.</li><li><b>Alfa, beta, zeta</b>: tiga ukuran paparan Eloundou dkk. Alfa hanya model bahasa, beta menambah separuh nilai untuk perangkat pendukung, zeta menghitungnya penuh.</li><li><b>Tingkat paparan 1 sampai 4</b>: pembagian ILO, 4 yang tertinggi.</li><li><b>Indeks rutin (RTI)</b>: porsi tugas rutin dibanding tugas lain.</li><li><b>Variabel instrumen (2SLS)</b>: cara mengurangi bias dengan memakai data tahun lain sebagai penunjuk.</li><li><b>Efek tetap</b>: menyamakan ciri yang tidak berubah, misalnya provinsi.</li><li><b>Logit multinomial</b>: cara menghitung peluang seseorang masuk ke salah satu dari beberapa kelompok.</li><li><b>KJI 1982 dan KBJI 2014</b>: daftar jabatan resmi Indonesia, lama dan baru. <b>KBLI</b>: daftar lapangan usaha.</li><li><b>O*NET dan PIAAC</b>: basis data tugas jabatan AS dan survei keterampilan orang dewasa OECD.</li></ul></div>
+<div class="kartu"><h3>Yang belum diulang</h3><p>25 dari 48 karya tidak direplikasi. Alasannya tertulis di tiap karya: ada yang butuh data robot, teks paten, survei tugas pekerja, atau data perusahaan. Ada juga yang bisa dikerjakan tetapi belum sempat.</p><p>Perubahan pangsa dihitung dalam poin log, kira-kira sama dengan persen untuk angka kecil.</p><p>Sumber data: Sakernas Agustus 2015–2025 (BPS), KBJI 2014, skor asli Frey dan Osborne serta ILO, BLS lewat FRED, data prodi PTN, data jurusan SMK.</p></div>
+</div>
+<footer>Diolah dari mikrodata Sakernas. Halaman ini hanya memuat angka gabungan. Disusun dengan bantuan Claude.</footer>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
