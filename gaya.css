@@ -51,6 +51,8 @@ th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--kisi)
 th{color:var(--dua);font-weight:600;font-size:13px}
 td.k,th.k{text-align:right}
 .tanda{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+#isi-jurusan .tanda{white-space:normal}
+.baris.bawah{margin-top:24px}
 .tanda svg{width:14px;height:14px;flex:none}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--kartu);border:1px solid var(--dasar);border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.45;max-width:270px;box-shadow:0 4px 16px #0003;display:none}
 #tip b{display:block;font-size:15px}

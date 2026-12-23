@@ -12,7 +12,8 @@ function pasangTip(n,isi){
 }
 const IKON={terjadi:['Didukung data lain','var(--baik)','M3 8l3 3 7-7'],mulai:['Terjadi, lebih lambat','var(--baik)','M3 8l3 3 7-7'],campuran:['Hasilnya campur','var(--awas)','M8 2v7M8 12v1.5'],belum:['Belum terjadi','var(--serius)','M3 8h10'],tidak:['Tidak terjadi','var(--gawat)','M4 4l8 8M12 4l-8 8'],nanti:['Belum bisa dinilai','var(--abu)','M8 3v5l3 2'],ukuran:['Tidak dinilai','var(--abu)','M4 6h8M4 10h8'],
 SEARAH:['Sesuai paper','var(--baik)','M3 8l3 3 7-7'],BERLAWANAN:['Berlawanan','var(--gawat)','M4 4l8 8M12 4l-8 8'],'BELUM TERLIHAT':['Belum terlihat','var(--serius)','M3 8h10'],'BELUM BISA DINILAI':['Belum bisa dinilai','var(--abu)','M8 3v5l3 2'],
-Turun:['Turun','var(--gawat)','M8 3v9M4 8l4 4 4-4'],Menyusut:['Menyusut','var(--gawat)','M8 3v9M4 8l4 4 4-4'],'Mulai menyusut':['Mulai menyusut','var(--serius)','M8 3v9M4 8l4 4 4-4'],Bertambah:['Bertambah','var(--baik)','M8 13V4M4 8l4-4 4 4'],'Belum terlihat berubah':['Belum terlihat berubah','var(--abu)','M3 8h10']};
+Turun:['Turun','var(--gawat)','M8 3v9M4 8l4 4 4-4'],Menyusut:['Menyusut','var(--gawat)','M8 3v9M4 8l4 4 4-4'],'Mulai menyusut':['Mulai menyusut','var(--serius)','M8 3v9M4 8l4 4 4-4'],Bertambah:['Bertambah','var(--baik)','M8 13V4M4 8l4-4 4 4'],'Belum terlihat berubah':['Belum terlihat berubah','var(--abu)','M3 8h10'],
+'Lebih tinggi di dua ukuran':['Lebih terpapar menurut kedua skor','var(--biru)','M8 13V4M4 8l4-4 4 4'],'Lebih rendah di dua ukuran':['Lebih rendah menurut kedua skor','var(--biru)','M8 3v9M4 8l4 4 4-4'],'Dua ukuran berlawanan':['Kedua skor berlawanan','var(--awas)','M4 4l8 8M12 4l-8 8'],'Lebih tinggi di satu ukuran saja':['Lebih terpapar menurut satu skor saja','var(--abu)','M8 13V4M4 8l4-4 4 4'],'Lebih rendah di satu ukuran saja':['Lebih rendah menurut satu skor saja','var(--abu)','M8 3v9M4 8l4 4 4-4'],'Sekitar rata-rata':['Bedanya belum cukup pasti','var(--abu)','M3 8h10'],'Responden sedikit, kasar':['Respondennya terlalu sedikit untuk disimpulkan','var(--abu)','M8 2v7M8 12v1.5']};
 function tanda(k){const [t,c,p]=IKON[k],s=sv('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});s.append(sv('path',{d:p,fill:'none',stroke:c,'stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'}));return el('span',{class:'tanda'},s,t)}
 const skala=(a,b,p,q)=>x=>p+(x-a)/(b-a)*(q-p);
 function titik(a,b,n=5){const m=(b-a)/n,p=10**Math.floor(Math.log10(m)),s=[1,2,2.5,5,10].find(k=>k*p>=m)*p,r=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)r.push(+v.toFixed(6));return r}
@@ -145,5 +146,24 @@ function pendidikan(){
   kartu('g-tutup',{judul:'Prodi yang pernah ditutup di 122 PTN',ket:'Persen prodi yang sudah tutup dari semua prodi yang pernah tercatat.',gambar:h=>batang(h,P.map(r=>({n:r.n,v:[r.tutup_pct[0]],w:r.n==='Semua prodi'?1:0,x:[`${f(r.tutup,0)} tutup dari ${f(r.total,0)}`,`Rentang 95%: ${f(r.tutup_pct[1])} sampai ${f(r.tutup_pct[2])}`]})),{max:45,warna:['var(--biru)','var(--abu)']}),tbl:()=>[['Bidang','Tercatat','Aktif','Tutup','Berubah bentuk','Tutup (%)','Rentang 95%'],P.map(r=>[r.n,f(r.total,0),f(r.aktif,0),f(r.tutup,0),f(r.alih,0),f(r.tutup_pct[0]),`${f(r.tutup_pct[1])} sampai ${f(r.tutup_pct[2])}`])],catat:'Datanya tidak menyebut kapan prodi ditutup. Prodi di kampus swasta belum tercakup.'});
   kartu('g-smk',{judul:'SMK yang membuka jurusan ini',ket:'Persen dari '+f(D.smk_n,0)+' SMK yang punya data jurusan, September 2026.',gambar:h=>batang(h,D.smk.map(r=>({n:r.n,v:[r.p],x:[f(r.j,0)+' sekolah']})),{max:55}),tbl:()=>[['Bidang','Sekolah','Persen'],D.smk.map(r=>[r.n,f(r.j,0),f(r.p)])],catat:'Datanya hanya dari satu waktu, jadi perubahan dari tahun ke tahun belum bisa dilihat.'});
 }
+/* ===== Paparan AI per jurusan ===== */
+function jurusan(){
+  const J=D.jurusan,B=J.daftar.filter(r=>r.resp>=100),pb=$('#pilih-bidang'),pj=$('#pilih-jurusan'),dua=B.filter(r=>/dua ukuran$/.test(r.s)&&r.s!=='Dua ukuran berlawanan');
+  const P=[['Kelompok besar',J.kelompok],['Yang sama menurut kedua skor',dua],['Semua jurusan',B],...J.bidang.map(b=>[b,B.filter(r=>r.bid===b)])];
+  P.forEach(([n,R],i)=>pb.append(el('option',{value:i},`${n} (${R.length})`)));let R;
+  const susun=()=>{R=[...P[pb.value][1]].sort((a,b)=>b.b[0]+b.i[0]-a.b[0]-a.i[0]);$('#jml-jur').textContent='Diurutkan menurut rata-rata selisih dari kedua skor'};susun();
+  const buat=(id,k,sk,judul,rata,catat)=>kartu(id,{judul,ket:`Selisih poin dari lulusan S1 lain yang bekerja, Agustus 2024. Skornya 0 sampai 100, dan rata-rata semua lulusan S1 ${f(rata)}.`,legenda:LS,catat,
+    gambar:h=>{const V=R.flatMap(r=>[...r.b,...r.i]),[min,max]=rentang(V);selang(h,R.map(r=>({n:r.n,v:r[k][0],lo:r[k][1],hi:r[k][2],x:[`Skor: ${f(r[sk])}`,`Responden: ${f(r.resp,0)}`]})),{min,max,satuan:'poin'})},
+    tbl:()=>[['Jurusan','Skor','Selisih','Batas bawah','Batas atas','Responden'],R.map(r=>[r.n,f(r[sk]),...r[k].map(v=>fp(v)),f(r.resp,0)])]});
+  const G=[buat('g-jur-b','b','sb','Menurut skor Eloundou',J.rata.b,'Skor dari 3.189 uraian tugas KBJI, dinilai AI dan belum diperiksa manusia.'),buat('g-jur-i','i','si','Menurut skor ILO 2025',J.rata.i,'Skor per jabatan dari Gmyrek dkk. (2025).')];
+  pb.onchange=()=>{susun();G.forEach(g=>g())};
+  [...J.daftar].sort((a,b)=>a.n.localeCompare(b.n,'id')).forEach(r=>pj.append(el('option',{value:r.n},r.n)));pj.value='Akuntansi';
+  const beda=(s,[v,a,b])=>`${f(s)}, selisihnya ${fp(v)} poin dari lulusan S1 lain (rentang 95%: ${f(a)} sampai ${f(b)})`;
+  const g=()=>{const r=J.daftar.find(r=>r.n===pj.value),dl=el('dl',{class:'fakta'}),tb=(a,...c)=>dl.append(el('dt',{},a),el('dd',{},...c));
+    tb('Kesimpulan',tanda(r.s));tb('Skor Eloundou',beda(r.sb,r.b));tb('Skor ILO',beda(r.si,r.i));tb('Di jabatan paling terpapar',`${f(r.g)}% bekerja di jabatan pada dua tingkat paparan AI tertinggi menurut ILO. Rata-rata lulusan S1 ${f(J.rata.g)}%.`);
+    tb('Jabatan terbanyak',r.top.map(([n,p])=>`${n} (${p}%)`).join(', '));tb('Guru atau dosen',`${f(r.guru)}%`);tb('Dihitung dari',`${f(r.resp,0)} responden, mewakili sekitar ${f(r.pek)} ribu lulusan S1 yang bekerja.`+(r.resp<100?' Karena respondennya kurang dari 100, anggap angkanya sebagai perkiraan kasar.':''));
+    $('#isi-jurusan').replaceChildren(el('h3',{class:'jp'},r.n),dl)};
+  pj.onchange=g;g();
+}
 $('#tema').onclick=()=>{const r=document.documentElement,g=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b0b0b';r.dataset.tema=g?'terang':'gelap'};
-literatur();jabatan();replikasi();pendidikan();
+literatur();jabatan();replikasi();pendidikan();jurusan();
